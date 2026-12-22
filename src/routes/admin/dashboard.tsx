@@ -191,7 +191,7 @@ function AdminDashboardPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.setAttribute("href", url);
-    link.setAttribute("download", `sree-madhav-sai-manvitha-rsvps-${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute("download", `sai-manvitha-sree-madhav-rsvps-${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -215,7 +215,7 @@ function AdminDashboardPage() {
           </div>
           <div>
             <h1 className="font-display text-lg sm:text-xl font-bold text-[#FFF3B0] tracking-wide">
-              Sree Madhav &amp; Sai Manvitha
+              Sai Manvitha &amp; Sree Madhav
             </h1>
             <p className="text-xs text-[#F9F7DE]/80 uppercase tracking-widest">
               RSVP Management Portal • {adminUser}

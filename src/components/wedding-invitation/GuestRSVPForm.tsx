@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { submitRSVP } from "@/services/actions";
-import { CheckCircle2, ChevronDown, ChevronUp, Loader2, Sparkles } from "lucide-react";
+import { CheckCircle2, Loader2, Sparkles } from "lucide-react";
 
 const RSVP_EVENTS = ["Cocktail", "Haldi & Pellikoduku", "Muhurtham"] as const;
 
 export function GuestRSVPForm() {
-  const [isCollapsed, setIsCollapsed] = useState(false);
   const [guestName, setGuestName] = useState("");
   const [contactInfo, setContactInfo] = useState("");
   const [response, setResponse] = useState<"attending" | "declined">("attending");
@@ -65,42 +64,19 @@ export function GuestRSVPForm() {
     }
   };
 
-  if (isCollapsed) {
-    return (
-      <div className="absolute bottom-5 inset-x-3 sm:inset-x-5 z-20 flex justify-center pointer-events-auto">
-        <button
-          type="button"
-          onClick={() => setIsCollapsed(false)}
-          className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#8B1E2B] via-[#6E1423] to-[#8B1E2B] text-[#FFF3B0] border border-[#E5B94E] shadow-[0_10px_28px_rgba(0,0,0,0.55)] font-serif text-xs uppercase tracking-[0.22em] font-semibold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-[#FFD700]" />
-          Open RSVP Form
-          <ChevronUp className="w-4 h-4 text-[#FFD700]" />
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <div className="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 flex justify-center pointer-events-auto">
-      <div className="w-full max-w-[420px] rounded-2xl bg-[#F9F7DE]/95 backdrop-blur-xl border-[1.5px] border-[#C89B3C] shadow-[0_12px_30px_rgba(0,0,0,0.55)] p-3 text-[#3b2314]">
-        {/* Header with collapse button */}
-        <div className="flex items-center justify-between mb-1.5">
-          <div className="flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-[#C89B3C]" />
-            <span className="font-serif text-[11px] uppercase tracking-[0.22em] text-[#8B1E2B] font-bold">
-              Kindly R.S.V.P.
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setIsCollapsed(true)}
-            aria-label="Minimize RSVP Form"
-            title="Minimize RSVP Form"
-            className="p-0.5 rounded-full text-[#7A1C24]/70 hover:text-[#7A1C24] hover:bg-[#C89B3C]/15 transition-colors cursor-pointer"
-          >
-            <ChevronDown className="w-3.5 h-3.5" />
-          </button>
+    <section
+      id="rsvp"
+      className="relative w-full bg-[#F9F7DE] py-14 sm:py-20 px-4 select-none overflow-hidden flex flex-col items-center justify-center"
+    >
+      <div className="w-full max-w-[460px] rounded-2xl bg-[#FAF8E6] border-[1.5px] border-[#C89B3C] shadow-[0_12px_30px_rgba(139,30,43,0.1)] p-5 sm:p-6 text-[#3b2314]">
+        {/* Header */}
+        <div className="flex items-center justify-center gap-2 mb-4">
+          <Sparkles className="w-3.5 h-3.5 text-[#C89B3C]" />
+          <span className="font-serif text-xs uppercase tracking-[0.25em] text-[#8B1E2B] font-bold">
+            Kindly R.S.V.P.
+          </span>
+          <Sparkles className="w-3.5 h-3.5 text-[#C89B3C]" />
         </div>
 
         {confirmation ? (
@@ -280,6 +256,6 @@ export function GuestRSVPForm() {
           </form>
         )}
       </div>
-    </div>
+    </section>
   );
 }

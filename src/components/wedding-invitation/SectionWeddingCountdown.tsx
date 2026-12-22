@@ -31,7 +31,7 @@ export function SectionWeddingCountdown() {
       </span>
 
       <h2 className="font-script text-4xl sm:text-5xl text-[#8B1E2B] mb-2 drop-shadow-[0_2px_8px_rgba(200,155,60,0.25)]">
-        {weddingData.groom} &amp; {weddingData.bride}
+        {weddingData.bride} &amp; {weddingData.groom}
       </h2>
 
       <p className="font-serif text-xs sm:text-sm text-[#5A3E28] uppercase tracking-widest mb-8 max-w-md mx-auto">

@@ -35,10 +35,10 @@ export function IntroSection() {
 
         <Reveal delay={340} className="mt-8">
           <h2 className="font-display text-4xl uppercase tracking-[0.18em] text-plum sm:text-5xl">
-            {weddingData.groom}
+            {weddingData.bride}
           </h2>
           <p className="mt-2 font-body text-[0.72rem] tracking-[0.14em] text-muted-foreground uppercase">
-            {weddingData.groomParents}
+            {weddingData.brideParents}
           </p>
         </Reveal>
 
@@ -50,10 +50,10 @@ export function IntroSection() {
 
         <Reveal delay={500}>
           <h2 className="font-display text-4xl uppercase tracking-[0.18em] text-plum sm:text-5xl">
-            {weddingData.bride}
+            {weddingData.groom}
           </h2>
           <p className="mt-2 font-body text-[0.72rem] tracking-[0.14em] text-muted-foreground uppercase">
-            {weddingData.brideParents}
+            {weddingData.groomParents}
           </p>
         </Reveal>
 

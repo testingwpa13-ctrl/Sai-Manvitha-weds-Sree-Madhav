@@ -44,11 +44,11 @@ export function SectionTenThankYou() {
           <h2 className="font-script text-5xl md:text-7xl text-gold mb-8">With Love</h2>
           
           <h3 className="font-display text-4xl md:text-6xl text-plum tracking-[0.15em] mb-2">
-            {weddingData.groom.toUpperCase()}
+            {weddingData.bride.toUpperCase()}
           </h3>
           <span className="font-script text-3xl text-gold my-2">&amp;</span>
           <h3 className="font-display text-4xl md:text-6xl text-plum tracking-[0.15em] mb-12">
-            {weddingData.bride.toUpperCase()}
+            {weddingData.groom.toUpperCase()}
           </h3>
 
           <p className="font-body text-ink/80 tracking-widest leading-relaxed max-w-md mx-auto mb-16 italic text-sm md:text-base">

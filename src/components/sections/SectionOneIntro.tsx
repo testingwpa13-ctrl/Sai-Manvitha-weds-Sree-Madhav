@@ -15,6 +15,9 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
   const [playbackBlocked, setPlaybackBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const isPlayPendingRef = useRef(false);
+  const hasPlayedOnceRef = useRef(false);
+  const handledTapRef = useRef(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,7 +34,7 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
     }
   }, []);
 
-  // Play 1v whenever the guest is viewing 1v (after Tap to Open) and pause when scrolled away, matching 2v-5v
+  // Pause 1v when scrolled away and resume when scrolled back into view (matching 2v-5v)
   useEffect(() => {
     const vid = videoRef.current;
     const section = sectionRef.current;
@@ -41,20 +44,25 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
       (entries) => {
         const entry = entries[0];
         if (entry?.isIntersecting) {
-          if (!isVideoFinished && vid.paused) {
+          // Only resume via observer if it already started playing and was paused by scrolling away
+          if (hasPlayedOnceRef.current && !isVideoFinished && vid.paused && !isPlayPendingRef.current) {
             vid.defaultMuted = true;
             vid.muted = true;
             vid.playsInline = true;
+            isPlayPendingRef.current = true;
             const playPromise = vid.play();
             if (playPromise !== undefined) {
               playPromise
                 .then(() => {
+                  isPlayPendingRef.current = false;
                   setPlaybackBlocked(false);
                   setIsVideoPlaying(true);
                 })
                 .catch(() => {
-                  setPlaybackBlocked(true);
+                  isPlayPendingRef.current = false;
                 });
+            } else {
+              isPlayPendingRef.current = false;
             }
           }
         } else if (!vid.paused) {
@@ -71,7 +79,44 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
   if (!clips.one) return null;
 
   const startIntroPlayback = () => {
-    // 1. Start background music immediately within user tap event
+    // 1. Play 1-vid strictly MUTED first within the user tap event
+    if (videoRef.current) {
+      const vid = videoRef.current;
+      vid.defaultMuted = true;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.autoplay = true;
+      if (vid.readyState >= 1 && vid.currentTime > 0 && !isVideoPlaying) {
+        vid.currentTime = 0;
+      }
+      isPlayPendingRef.current = true;
+      const playPromise = vid.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            isPlayPendingRef.current = false;
+            hasPlayedOnceRef.current = true;
+            setPlaybackBlocked(false);
+            setIsVideoPlaying(true);
+          })
+          .catch((err) => {
+            isPlayPendingRef.current = false;
+            console.warn("Video 1 playback error:", err);
+            if (err?.name === "NotAllowedError") {
+              setPlaybackBlocked(true);
+              // Never trap the guest if iOS Low Power Mode or browser blocks video playback
+              onFinish?.();
+            }
+          });
+      } else {
+        isPlayPendingRef.current = false;
+        hasPlayedOnceRef.current = true;
+      }
+    } else {
+      onFinish?.();
+    }
+
+    // 2. Start background music within the same user tap event
     const bgAudio = document.getElementById("wedding-bg-music") as HTMLAudioElement | null;
     if (bgAudio && bgAudio.paused) {
       bgAudio.muted = false;
@@ -83,39 +128,21 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
         });
       }
     }
-
-    // 2. Play 1-vid strictly MUTED and ONLY ONCE
-    if (videoRef.current) {
-      const vid = videoRef.current;
-      vid.defaultMuted = true;
-      vid.muted = true;
-      vid.playsInline = true;
-      if (vid.readyState >= 1 && vid.currentTime > 0 && !isVideoPlaying) {
-        vid.currentTime = 0;
-      }
-      const playPromise = vid.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            setPlaybackBlocked(false);
-            setIsVideoPlaying(true);
-          })
-          .catch((err) => {
-            console.warn("Video 1 playback error:", err);
-            setPlaybackBlocked(true);
-            // Never trap the guest if iOS Low Power Mode or browser blocks video playback
-            onFinish?.();
-          });
-      }
-    } else {
-      onFinish?.();
-    }
   };
 
   const handleOpenInvitation = () => {
     setHasStarted(true);
     onOpen?.();
     startIntroPlayback();
+  };
+
+  const handleTapToOpen = (e: React.TouchEvent | React.MouseEvent) => {
+    if (e.type === "touchend") {
+      e.preventDefault();
+    }
+    if (handledTapRef.current) return;
+    handledTapRef.current = true;
+    handleOpenInvitation();
   };
 
   const handleVideoEnded = () => {
@@ -152,7 +179,7 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
         {/* Cover image using image1.jpeg until 1v actually starts rendering frames */}
         <img
           src="/image1.jpeg"
-          alt="Sree Madhav & Sai Manvitha Wedding Invitation"
+          alt="Sai Manvitha & Sree Madhav Wedding Invitation"
           className={`absolute inset-0 w-full h-full object-cover md:object-contain z-10 pointer-events-none transition-opacity duration-500 ${
             isVideoPlaying ? "opacity-0" : "opacity-100"
           }`}
@@ -167,8 +194,9 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
           webkit-playsinline="true"
           x5-playsinline="true"
           x5-video-player-type="h5"
-          preload="metadata"
+          preload="auto"
           onPlaying={() => {
+            hasPlayedOnceRef.current = true;
             setIsVideoPlaying(true);
             setPlaybackBlocked(false);
           }}
@@ -188,8 +216,9 @@ export function SectionOneIntro({ canScroll = false, onOpen, onFinish }: Section
         >
           <button
             type="button"
-            onClick={handleOpenInvitation}
-            className="group relative w-auto py-3.5 sm:py-4 px-8 sm:px-10 rounded-full border-[1.5px] border-[#fff5db] shadow-[0_12px_40px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer select-none"
+            onTouchEnd={handleTapToOpen}
+            onClick={handleTapToOpen}
+            className="relative w-auto py-3.5 sm:py-4 px-8 sm:px-10 rounded-full border-[1.5px] border-[#fff5db] shadow-[0_12px_40px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.4)] active:scale-95 transition-transform duration-200 flex items-center justify-center cursor-pointer select-none touch-manipulation"
             style={{
               background: "linear-gradient(180deg, #dca950 0%, #c6933c 52%, #aa7728 100%)",
             }}

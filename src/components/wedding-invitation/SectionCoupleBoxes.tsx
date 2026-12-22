@@ -7,19 +7,6 @@ export function SectionCoupleBoxes() {
       className="relative w-full bg-[#F9F7DE] py-14 sm:py-20 px-4 select-none overflow-hidden flex flex-col items-center justify-center"
     >
       <div className="w-full max-w-[460px] md:max-w-[540px] flex flex-col gap-5 sm:gap-6">
-        {/* Groom Card */}
-        <div className="w-full rounded-2xl bg-[#FAF8E6] border-[1.5px] border-[#C89B3C]/75 shadow-[0_12px_30px_rgba(139,30,43,0.08)] px-6 py-8 sm:px-8 sm:py-10 text-center flex flex-col items-center justify-center">
-          <h2 className="font-script text-4xl sm:text-5xl text-[#8B1E2B] mb-3 leading-tight">
-            {weddingData.groomFull}
-          </h2>
-          <p className="font-serif text-sm sm:text-base text-[#66693B] leading-relaxed font-medium">
-            S/O Sri Kishore Babu Boyapati
-          </p>
-          <p className="font-serif text-sm sm:text-base text-[#66693B] leading-relaxed font-medium">
-            &amp; Smt. Sasi Rekha
-          </p>
-        </div>
-
         {/* Bride Card */}
         <div className="w-full rounded-2xl bg-[#FAF8E6] border-[1.5px] border-[#C89B3C]/75 shadow-[0_12px_30px_rgba(139,30,43,0.08)] px-6 py-8 sm:px-8 sm:py-10 text-center flex flex-col items-center justify-center">
           <h2 className="font-script text-4xl sm:text-5xl text-[#8B1E2B] mb-3 leading-tight">
@@ -30,6 +17,19 @@ export function SectionCoupleBoxes() {
           </p>
           <p className="font-serif text-sm sm:text-base text-[#66693B] leading-relaxed font-medium">
             &amp; Smt. Kavitha
+          </p>
+        </div>
+
+        {/* Groom Card */}
+        <div className="w-full rounded-2xl bg-[#FAF8E6] border-[1.5px] border-[#C89B3C]/75 shadow-[0_12px_30px_rgba(139,30,43,0.08)] px-6 py-8 sm:px-8 sm:py-10 text-center flex flex-col items-center justify-center">
+          <h2 className="font-script text-4xl sm:text-5xl text-[#8B1E2B] mb-3 leading-tight">
+            {weddingData.groomFull}
+          </h2>
+          <p className="font-serif text-sm sm:text-base text-[#66693B] leading-relaxed font-medium">
+            S/O Sri Kishore Babu Boyapati
+          </p>
+          <p className="font-serif text-sm sm:text-base text-[#66693B] leading-relaxed font-medium">
+            &amp; Smt. Sasi Rekha
           </p>
         </div>
       </div>

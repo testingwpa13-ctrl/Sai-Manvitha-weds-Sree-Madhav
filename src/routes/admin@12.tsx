@@ -99,7 +99,7 @@ function AdminSecretLoginPage() {
           Host Portal
         </h1>
         <p className="font-body text-xs sm:text-sm text-[#7A5510] tracking-widest uppercase mb-8 text-center">
-          Sree Madhav &amp; Sai Manvitha Wedding
+          Sai Manvitha &amp; Sree Madhav Wedding
         </p>
 
         {errorMessage && (

@@ -44,7 +44,7 @@ export function HeroSection() {
         <div className={`transition-all duration-[1400ms] ease-out ${on(3)}`}>
           <p className="font-script text-2xl text-mint sm:text-3xl">The Wedding of</p>
           <h1 className="mt-3 font-display text-5xl uppercase tracking-[0.16em] text-softwhite sm:text-7xl">
-            {weddingData.groom}
+            {weddingData.bride}
           </h1>
           <div className="my-3 flex items-center justify-center gap-4">
             <span className="gold-rule w-16" />
@@ -52,7 +52,7 @@ export function HeroSection() {
             <span className="gold-rule w-16" />
           </div>
           <h1 className="font-display text-5xl uppercase tracking-[0.16em] text-softwhite sm:text-7xl">
-            {weddingData.bride}
+            {weddingData.groom}
           </h1>
           <p className="mt-6 font-body text-xs tracking-[0.42em] text-gold-soft uppercase">
             {weddingData.displayDate}

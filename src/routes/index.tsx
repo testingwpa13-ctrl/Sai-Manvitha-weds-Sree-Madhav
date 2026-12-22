@@ -66,18 +66,15 @@ function Index() {
     if (!canScroll) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
-      document.body.style.touchAction = "none";
       window.scrollTo(0, 0);
     } else {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      document.body.style.touchAction = "";
     }
 
     return () => {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      document.body.style.touchAction = "";
     };
   }, [canScroll]);
 
@@ -147,7 +144,7 @@ function Index() {
         {/* 4b. Venues Section (after 4v) */}
         <SectionVenues />
 
-        {/* 5. Event Video 5v with interactive Guest RSVP Form (6-vid and 7-vid ignored) */}
+        {/* 5. Event Video 5v (6-vid and 7-vid ignored) */}
         {weddingData.events[3] && (
           <WeddingEventVideoSection
             key={weddingData.events[3].id}
@@ -158,19 +155,19 @@ function Index() {
             time={weddingData.events[3].time}
             venueName={weddingData.events[3].venueName}
             venueAddress={weddingData.events[3].venueAddress}
-            mapUrl={weddingData.events[3].mapUrl}
             note={weddingData.events[3].note}
             badgeColor={weddingData.events[3].badgeColor}
-          >
-            <GuestRSVPForm />
-          </WeddingEventVideoSection>
+          />
         )}
+
+        {/* 6. Interactive Guest RSVP Form (after 5v) */}
+        <GuestRSVPForm />
       </main>
 
       <footer className="w-full bg-[#F9F7DE] border-t border-[#C89B3C]/40 py-8 px-4 text-center select-none">
         <div className="max-w-md mx-auto flex flex-col items-center gap-2">
           <p className="font-script text-2xl sm:text-3xl text-[#8B1E2B]">
-            Sree Madhav &amp; Sai Manvitha
+            Sai Manvitha &amp; Sree Madhav
           </p>
           <p className="font-serif text-xs text-[#5A3E28] tracking-wide">
             With love &amp; gratitude, thank you for blessing our new beginning.

@@ -9,7 +9,7 @@ interface WeddingEventVideoSectionProps {
   time: string;
   venueName: string;
   venueAddress: string;
-  mapUrl: string;
+  mapUrl?: string;
   note?: string;
   badgeColor?: string;
   showScrollDown?: boolean;
@@ -205,18 +205,20 @@ export function WeddingEventVideoSection({
         )}
 
         {/* "Map" Button — Top Right when overlay children exist, otherwise Bottom Right */}
-        <a
-          href={mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`absolute right-5 z-20 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-[#d4af37]/80 text-[#ffd700] hover:bg-[#d4af37]/20 hover:border-[#fff0b3] hover:scale-105 active:scale-95 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.8)] font-serif text-xs font-bold tracking-widest uppercase flex items-center justify-center cursor-pointer select-none ${
-            children ? "top-5" : "bottom-6"
-          }`}
-          aria-label={`View Map: ${venueName}`}
-          title={`View Map: ${venueName}`}
-        >
-          Map
-        </a>
+        {mapUrl && (
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`absolute right-5 z-20 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-[#d4af37]/80 text-[#ffd700] hover:bg-[#d4af37]/20 hover:border-[#fff0b3] hover:scale-105 active:scale-95 transition-all shadow-[0_4px_15px_rgba(0,0,0,0.8)] font-serif text-xs font-bold tracking-widest uppercase flex items-center justify-center cursor-pointer select-none ${
+              children ? "top-5" : "bottom-6"
+            }`}
+            aria-label={`View Map: ${venueName}`}
+            title={`View Map: ${venueName}`}
+          >
+            Map
+          </a>
+        )}
 
         {children}
       </div>
